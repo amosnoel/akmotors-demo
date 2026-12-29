@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;K Motors demo</title>
+<meta name="claude:search" content="A demo website for an auto parts, oil and filters shop in Lushnjë, Albania, written in Albanian. Visitors build an oil-change kit by fuel type, make and filters and send it on WhatsApp, browse sample products and work out when their next oil change is due. Dark chrome look with red and gold accents. Like a small parts store or quick-lube landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--bg2:#17181c;--card:#1d1f24;--line:#2c2f36;--ink:#f3f3f1;--mut:#a7aab2;--red:#e0262b;--gold:#f3b51b;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.02;margin:0;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:6px;border:0;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.r{background:var(--red);color:var(--on)}.btn.g{background:var(--gold);color:#16130a}.btn.o{border:2px solid var(--line);background:transparent}
+section{padding:68px 0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#000;color:var(--mut);font-size:13px;text-align:center;padding:6px 12px}
+.demo .s{display:none}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,16,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:70px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .ak{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:40px;line-height:.8;background:linear-gradient(180deg,#fff 30%,#9aa0a8 75%,#e8e8e8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.logo .tx{display:flex;flex-direction:column;gap:3px}
+.logo .mo{align-self:flex-start;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:19px;line-height:1;color:#fff;background:var(--red);padding:1px 8px 2px;border-radius:3px;text-transform:lowercase}
+.logo small{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+nav.menu{display:flex;gap:24px;margin-left:auto;font-weight:600}
+nav.menu a{text-decoration:none}nav.menu a:hover{color:var(--gold)}
+.top .wa{min-height:44px;padding:0 16px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;place-items:center;flex:none}
+.burger i,.burger i::before,.burger i::after{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:transform .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded=true] i{background:transparent}.burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+ header.top .wrap{gap:10px;min-height:64px}.top .wa{margin-left:auto}.burger{display:grid}
+ nav.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+ nav.menu.open{display:flex}nav.menu a{display:flex;align-items:center;min-height:52px;font-size:18px;border-bottom:1px solid var(--line)}nav.menu a:last-child{border-bottom:0}
+}
+@media(max-width:600px){.demo .l{display:none}.demo .s{display:inline}.top .wa{width:44px;padding:0;border-radius:50%}.top .wa span{display:none}.logo .ak{font-size:34px}}
+</style>
+<div class="demo"><span class="l">Demo nga Amos për A&amp;K Motors. Produktet janë shembuj.</span><span class="s">Demo · produktet janë shembuj</span></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top" aria-label="A&amp;K Motors"><span class="ak">ak</span><span class="tx"><span class="mo">motors</span><small>PJESË KËMBIMI · VAJ + FILTRA</small></span></a>
+<nav class="menu" id="menu"><a href="#servis">Paketa servisi</a><a href="#produktet">Produktet</a><a href="#kujtesa">Kujtesa e vajit</a><a href="#kontakt">Kontakt</a></nav>
+<a class="btn r wa" href="https://wa.me/355694748989" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+<button class="burger" id="burger" type="button" aria-label="Menuja" aria-expanded="false" aria-controls="menu"><i></i></button>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:56px 0 70px;background:radial-gradient(ellipse at 75% 20%,#2a1a10 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,#2a0f12 0%,transparent 50%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.hero h1 span{color:var(--gold)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .l{font-size:19px;color:var(--mut);max-width:46ch;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.drop{position:absolute;left:-60px;top:40px;width:340px;opacity:.06;pointer-events:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.kit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.5);border-top:4px solid var(--gold)}
+.kit h3{font-size:30px}
+.kit>p{color:var(--mut);margin:4px 0 16px;font-size:15px}
+.kit .lbl{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:46px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#16130a;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kit select,.kit input[type=text],.kit input[inputmode]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:0 12px;font-size:16px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.items label{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);cursor:pointer;font-weight:600;font-size:15px}
+.items input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.items label.off{opacity:.35}
+.kit .go{width:100%;margin-top:16px;font-size:17px}
+.kit .sum{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.5em}
+.kit .go{text-align:center;line-height:1.2;padding:10px 18px}
+@media(max-width:600px){
+ .hero{padding:36px 0 48px}.hero .wrap{gap:32px}
+ .hero .l{font-size:17px}
+ .hero .cta .btn{flex:1 1 100%}
+ .kit{padding:18px 16px}.kit h3{font-size:26px}
+ .row2{grid-template-columns:1fr}
+ .items label{min-height:46px;padding:0 10px;gap:8px;font-size:14px}
+ .seg button{font-size:15px}
+}
+@media(max-width:340px){.items{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+<svg class="drop" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 2C50 2 6 58 6 86a44 44 0 0 0 88 0C94 58 50 2 50 2z" fill="#f3b51b"/></svg>
+<div class="wrap">
+<div>
+<h1>Vaj, filtra <span>&amp; pjesë</span> këmbimi <em>në Lushnjë</em></h1>
+<p class="l">Gjithçka për ndërrimin e vajit dhe servisin e makinës në një vend. Zgjidhni makinën, ne ju përgatisim paketën me vajin dhe filtrat e duhur dhe ju presim te Shëtitorja e Stadiumit.</p>
+<div class="cta"><a class="btn g" href="#servis">Bëj paketën e servisit</a><a class="btn o" href="#kontakt">Ku ndodhemi</a></div>
+</div>
+<form class="kit" id="servis" autocomplete="off">
+<h3>Paketa e servisit</h3>
+<p>Zgjidhni çfarë ju duhet. Ju konfirmojmë vajin sipas librezës së makinës dhe çmimin në WhatsApp.</p>
+<div class="lbl">Karburanti</div>
+<div class="seg" id="fuel" role="group" aria-label="Karburanti"><button type="button" aria-pressed="true">Naftë</button><button type="button" aria-pressed="false">Benzinë</button><button type="button" aria-pressed="false">Hibrid</button></div>
+<div class="lbl">Makina</div>
+<div class="row2"><select id="make" aria-label="Marka"></select><input id="model" type="text" placeholder="Modeli (p.sh. Golf 6)" aria-label="Modeli"></div>
+<div class="row2" style="margin-top:8px"><input id="eng" type="text" placeholder="Motori (p.sh. 1.9 TDI)" aria-label="Motori"><input id="yr" inputmode="numeric" placeholder="Viti" aria-label="Viti"></div>
+<div class="lbl">Çfarë përfshin</div>
+<div class="items" id="items"></div>
+<a class="btn r go" id="kitWa" href="#" target="_blank" rel="noopener">Dërgo paketën në WhatsApp</a>
+<div class="sum" id="sum"></div>
+</form>
+</div>
+</section>
+
+<style>
+.band{background:var(--gold);color:#16130a;padding:0}
+.band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.band .wrap>div{padding:20px 0;display:flex;align-items:center;gap:14px}
+.band b{font-family:"Barlow Condensed";font-weight:800;font-size:40px;line-height:1}
+.band span{font-weight:700;line-height:1.25}
+@media(max-width:760px){.band .wrap{grid-template-columns:1fr;gap:0;padding-block:10px}.band .wrap>div{padding:8px 0}.band b{font-size:32px;width:22px}}
+</style>
+<div class="band"><div class="wrap">
+<div><b>1</b><span>Zgjidhni makinën dhe filtrat</span></div>
+<div><b>2</b><span>Ju konfirmojmë çmimin në WhatsApp</span></div>
+<div><b>3</b><span>Merrni paketën gati në dyqan</span></div>
+</div></div>
+
+<style>
+#produktet .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.note{font-size:13px;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pr .ic{height:84px;border-radius:8px;background:linear-gradient(160deg,#25272d,#15161a);display:grid;place-items:center;color:var(--gold)}
+.pr .t{font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.pr h3{font-size:24px}
+.pr p{margin:0;color:var(--mut);font-size:14px}
+.pr .btn{margin-top:auto;min-height:44px;font-size:15px}
+@media(max-width:600px){
+ #grid{gap:10px}
+ .pr{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:14px;align-items:start}
+ .pr .ic{grid-row:1/4;height:64px;width:64px}.pr .ic svg{width:38px;height:38px}
+ .pr h3{font-size:21px}.pr p{font-size:13.5px}
+ .pr .btn{grid-column:1/-1;margin-top:10px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none}.tabs button{flex:none}
+}
+</style>
+<section id="produktet"><div class="wrap">
+<div class="head"><h2>Produktet</h2><span class="note">Produkte shembull për demo. Çmimet i konfirmojmë në WhatsApp.</span></div>
+<div class="tabs" id="tabs"></div>
+<div id="grid"></div>
+</div></section>
+
+<style>
+#kujtesa{background:var(--bg2)}
+#kujtesa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#kujtesa p{color:var(--mut);max-width:48ch;margin:14px 0 0}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.calc input,.calc select{min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:0 12px;font-size:16px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+.out{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.out b{font-family:"Barlow Condensed";font-size:48px;font-weight:800;color:var(--gold);line-height:1}
+.out span{color:var(--mut)}
+.calc .btn{width:100%;margin-top:16px}
+@media(max-width:860px){#kujtesa .wrap{grid-template-columns:1fr}}
+</style>
+<section id="kujtesa"><div class="wrap">
+<div><h2>Kur ju bie ndërrimi i vajit?</h2><p>Shkruani kilometrat e tanishme dhe sa shpesh e ndërroni vajin. Ju tregojmë kur ju bie radha, dhe nëse doni, ju dërgojmë kujtesë në WhatsApp kur të afroheni.</p></div>
+<div class="calc">
+<label>Kilometrat tani<input id="km" inputmode="numeric" placeholder="p.sh. 184000"></label>
+<label>Ndërroni vajin çdo<select id="iv"><option value="10000">10,000 km</option><option value="15000" selected>15,000 km</option><option value="20000">20,000 km</option><option value="30000">30,000 km (Long Life)</option></select></label>
+<div class="out"><span>Ndërrimi i radhës në</span><b id="next">–</b><span>km</span></div>
+<a class="btn r" id="remWa" href="#" target="_blank" rel="noopener">Më kujto në WhatsApp</a>
+</div>
+</div></section>
+
+<style>
+#kontakt .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+#kontakt h2{grid-column:1/-1}
+.ct b{display:block;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.ct a,.ct p{display:block;font-size:22px;font-weight:700;margin:0 0 4px;text-decoration:none}
+.ct a.btn{display:inline-flex;font-size:16px;margin-top:14px}
+@media(max-width:600px){section{padding:52px 0}.ct a.btn,.calc .btn{width:100%}.out b{font-size:40px}.calc{padding:18px 16px}#kontakt .wrap{gap:30px}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:22px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:600px){.fab{display:none}}
+</style>
+<section id="kontakt"><div class="wrap">
+<h2>Na gjeni në Lushnjë</h2>
+<div class="ct"><b>Adresa</b><p>Shëtitorja e Stadiumit</p><p style="font-size:18px;font-weight:500">Lushnjë, Shqipëri</p><a class="btn o" href="https://maps.google.com/maps?cid=4391530914693715958" target="_blank" rel="noopener">Hap në Google Maps</a></div>
+<div class="ct"><b>Telefon / WhatsApp</b><a href="tel:+355694748989">069 474 8989</a><a class="btn r" href="https://wa.me/355694748989" target="_blank" rel="noopener">Shkruani në WhatsApp</a></div>
+<div class="ct"><b>Çfarë gjeni</b><p style="font-size:18px;font-weight:500;color:var(--mut)">Vajra motori dhe kambio, filtra vaji, ajri, kabine e karburanti, ferrota, bateri dhe pjesë këmbimi për të gjitha markat.</p></div>
+</div></section>
+<footer><div class="wrap"><span>© A&amp;K Motors · Pjesë këmbimi · Vaj + Filtra · Lushnjë</span><span>Demo e përgatitur nga Amos. Produktet janë shembuj.</span></div></footer>
+<a class="fab" href="https://wa.me/355694748989" target="_blank" rel="noopener" aria-label="Shkruani në WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA="355694748989",wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// menu
+const bg=$("burger"),mn=$("menu"),setMenu=o=>{bg.setAttribute("aria-expanded",o);mn.classList.toggle("open",o)};
+bg.addEventListener("click",()=>setMenu(bg.getAttribute("aria-expanded")!=="true"));
+mn.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+addEventListener("resize",()=>{if(innerWidth>900)setMenu(false)});
+// service kit
+const MAKES=["Volkswagen","Mercedes-Benz","BMW","Audi","Opel","Ford","Fiat","Toyota","Peugeot","Renault","Hyundai","Kia","Tjetër"];
+$("make").innerHTML='<option value="">Marka</option>'+MAKES.map(m=>`<option>${m}</option>`).join("");
+const ITEMS=[["vaj","Vaj motori",1],["fv","Filtër vaji",1],["fa","Filtër ajri",1],["fk","Filtër kabine",0],["fn","Filtër nafte",1,"Naftë"],["fb","Filtër benzine",0,"Benzinë"],["kd","Kandela",0,"Benzinë"],["ft","Fshirëse xhamash",0]];
+let fuel="Naftë";const sel=new Set(ITEMS.filter(i=>i[2]).map(i=>i[0]));
+const drawItems=()=>{$("items").innerHTML=ITEMS.map(([k,n,,f])=>{const off=f&&f!==fuel&&!(fuel==="Hibrid"&&f==="Benzinë");return `<label class="${off?"off":""}"><input type="checkbox" data-k="${k}" ${sel.has(k)&&!off?"checked":""} ${off?"disabled":""}>${n}</label>`}).join("");upd()};
+const picked=()=>[...$("items").querySelectorAll("input:checked")].map(i=>ITEMS.find(x=>x[0]===i.dataset.k)[1]);
+const carTxt=()=>[$("make").value,$("model").value.trim(),$("eng").value.trim(),$("yr").value.trim()].filter(Boolean).join(" ");
+function upd(){const p=picked(),c=carTxt();
+ $("sum").textContent=p.length?`${p.length} artikuj: ${p.join(", ")}`:"Zgjidhni të paktën një artikull.";
+ $("kitWa").href=wa(`Përshëndetje A&K Motors! Dua një paketë servisi${c?" për "+c:""} (${fuel.toLowerCase()}):\n- ${p.join("\n- ")}\nSa kushton dhe kur mund ta marr?`)}
+$("fuel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fuel=b.textContent;$("fuel").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(fuel==="Naftë"){sel.add("fn");sel.delete("fb");sel.delete("kd")}else{sel.delete("fn");sel.add("fb")}drawItems()});
+$("items").addEventListener("change",e=>{const k=e.target.dataset.k;e.target.checked?sel.add(k):sel.delete(k);upd()});
+["make","model","eng","yr"].forEach(i=>$(i).addEventListener("input",upd));
+drawItems();
+// products (sample data)
+const I={oil:'<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10h14l4 6h6v26H10V16h4z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 22c-4 6-4 9 0 11 4-2 4-5 0-11z" fill="currentColor"/></svg>',
+fil:'<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 17h14M17 23h14M17 29h14M17 35h14" stroke="currentColor" stroke-width="2"/><rect x="18" y="5" width="12" height="6" rx="1" fill="currentColor"/></svg>',
+bra:'<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 8a20 20 0 0 1 7 12" stroke="#e0262b" stroke-width="6" fill="none"/></svg>',
+bat:'<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 14v-4h6v4M29 14v-4h6v4M14 26h6M31 23v6M28 26h6" stroke="currentColor" stroke-width="3"/></svg>'};
+const CAT=[["","Të gjitha"],["oil","Vajra"],["fil","Filtra"],["bra","Frena"],["bat","Bateri & të tjera"]];
+const P=[["oil","Vaj motori","5W-30 · 5 L","Për shumicën e motorëve nafte dhe benzine të rinj"],["oil","Vaj motori","5W-40 · 4 L","Sintetik, për motorë me performancë"],["oil","Vaj motori","10W-40 · 4 L","Gjysmë-sintetik, për makina me shumë km"],["oil","Vaj motori","15W-40 · 20 L","Për furgona, kamiona dhe makineri"],["oil","Vaj kambio","75W-90 · 1 L","Për kambio manuale"],["oil","Antifriz","G12 · 5 L","I gatshëm për përdorim, deri në -35°C"],["fil","Filtër vaji","Për VW, Audi, Skoda","Me guarnicione të përfshira"],["fil","Filtër ajri","Për Mercedes, BMW","Rrjedhje e mirë ajri, pluhur i ndaluar"],["fil","Filtër kabine","Me karbon aktiv","Ndal pluhurin dhe erërat"],["fil","Filtër nafte","Për motorë TDI, CDI, dCi","Mbron injektorët"],["bra","Ferrota","Përpara dhe pas","Për të gjitha markat"],["bra","Disqe frenash","Çift","Me ferrota në paketë"],["bat","Bateri","60 · 74 · 95 Ah","Me garanci, montim në vend"],["bat","Fshirëse xhamash","Të gjitha masat","Ndërrohen në pak minuta"]];
+let tab="";
+$("tabs").innerHTML=CAT.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${n}</button>`).join("");
+const drawGrid=()=>{$("grid").innerHTML=P.filter(p=>!tab||p[0]===tab).map(p=>`<article class="pr"><div class="ic">${I[p[0]]}</div><span class="t">${esc(p[1])}</span><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><a class="btn r" target="_blank" rel="noopener" href="${esc(wa(`Përshëndetje A&K Motors! Pyes për: ${p[1]} ${p[2]}. E keni në gjendje dhe sa kushton?`))}">Pyet për çmimin</a></article>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tab))};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab=b.dataset.k;drawGrid()}});
+drawGrid();
+// oil reminder
+const calc=()=>{const km=parseInt($("km").value.replace(/\D/g,""),10),iv=+$("iv").value;
+ if(km>0){const n=km+iv;$("next").textContent=n.toLocaleString("sq-AL");$("remWa").href=wa(`Përshëndetje A&K Motors! Makina ime ka ${km.toLocaleString("sq-AL")} km dhe e ndërroj vajin çdo ${iv.toLocaleString("sq-AL")} km. Më kujtoni kur t'i afrohem ${n.toLocaleString("sq-AL")} km.`)}
+ else{$("next").textContent="–";$("remWa").href=wa("Përshëndetje A&K Motors! Dua të më kujtoni për ndërrimin e radhës së vajit.")}};
+$("km").addEventListener("input",calc);$("iv").addEventListener("change",calc);calc();
+}
+</script>
+</body>
+</html>
